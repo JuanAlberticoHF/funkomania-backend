@@ -211,9 +211,7 @@ class NotificacionServiceTest {
 
         // When & Then
         // - Verificamos que se lance la excepción de RuntimeException esperada
-        assertThrows(RuntimeException.class, () -> {
-            notificacionService.obtenerTodasLasNotificacionesDelUsuario();
-        });
+        assertThrows(RuntimeException.class, () -> notificacionService.obtenerTodasLasNotificacionesDelUsuario());
     }
 
     // --- Tests para leerNotificacion ---
@@ -290,9 +288,7 @@ class NotificacionServiceTest {
 
         // When & Then
         // - Verificamos que se lance la excepción esperada
-        assertThrows(UsuarioNotFoundException.class, () -> {
-            notificacionService.leerNotificacion(100L);
-        });
+        assertThrows(UsuarioNotFoundException.class, () -> notificacionService.leerNotificacion(100L));
         // - Verificamos las interacciones con los mocks
         verify(usuarioRepository, times(1)).findUsuarioByEmail(email);
         verifyNoInteractions(notificacionRepository);
@@ -320,9 +316,7 @@ class NotificacionServiceTest {
 
         // When & Then
         // - Verificamos que se lance la excepción esperada
-        assertThrows(NotificacionNotFoundException.class, () -> {
-            notificacionService.leerNotificacion(idNotificacion);
-        });
+        assertThrows(NotificacionNotFoundException.class, () -> notificacionService.leerNotificacion(idNotificacion));
         // - Verificamos que la búsqueda de notificación se haya llamado una vez
         verify(notificacionRepository, times(1)).findById(idNotificacion);
         // - Verificamos que no se haya intentado guardar
@@ -362,9 +356,7 @@ class NotificacionServiceTest {
 
         // When & Then
         // - Verificamos que se lance la excepción de propietario no coincidente
-        assertThrows(NotNotificationOwnerException.class, () -> {
-            notificacionService.leerNotificacion(idNotificacion);
-        });
+        assertThrows(NotNotificationOwnerException.class, () -> notificacionService.leerNotificacion(idNotificacion));
         // - Verificamos que no se haya intentado guardar
         verify(notificacionRepository, never()).save(any());
     }
@@ -398,9 +390,7 @@ class NotificacionServiceTest {
 
         // When & Then
         // - Verificamos que se lance la excepción esperada
-        assertThrows(NotificacionYaLeidaException.class, () -> {
-            notificacionService.leerNotificacion(idNotificacion);
-        });
+        assertThrows(NotificacionYaLeidaException.class, () -> notificacionService.leerNotificacion(idNotificacion));
         // - Verificamos que no se haya intentado guardar (porque ya estaba leída)
         verify(notificacionRepository, never()).save(any());
     }
@@ -435,9 +425,7 @@ class NotificacionServiceTest {
 
         // When & Then
         // - Verificamos que se lance la excepción de RuntimeException esperada
-        assertThrows(RuntimeException.class, () -> {
-            notificacionService.leerNotificacion(idNotificacion);
-        });
+        assertThrows(RuntimeException.class, () -> notificacionService.leerNotificacion(idNotificacion));
     }
 
     // --- Tests para generarNotificacion ---
@@ -494,9 +482,7 @@ class NotificacionServiceTest {
 
         // When & Then
         // - Verificamos que se lance la excepción de usuario no encontrado
-        assertThrows(UsuarioNotFoundException.class, () -> {
-            notificacionService.generarNotificacion(idUsuario, TipoNotificacionEnum.BIENVENIDA);
-        });
+        assertThrows(UsuarioNotFoundException.class, () -> notificacionService.generarNotificacion(idUsuario, TipoNotificacionEnum.BIENVENIDA));
         // - Verificamos que no se haya intentado guardar ninguna notificación
         verifyNoInteractions(notificacionRepository);
     }
