@@ -31,7 +31,7 @@ import static org.mockito.Mockito.*;
  * <p>Clase de prueba unitaria para el servicio {@link NotificacionService}.</p>
  *
  * @author JuanAlbeticoHF
- * @version 1.0.0
+ * @version 1.0.1
  * @since 1.1.0-SNAPSHOT-2
  */
 @ExtendWith(MockitoExtension.class)
@@ -469,11 +469,14 @@ class NotificacionServiceTest {
         // - Verificamos que se haya buscado el usuario una vez
         verify(usuarioRepository, times(1)).findById(idUsuario);
         // - Verificamos que se haya guardado la notificación con los datos correctos
-        verify(notificacionRepository, times(1)).save(argThat(n ->
-                Objects.equals(n.getUsuario().getIdUsuario(), idUsuario) &&
-            n.getTipoNotificacion() == tipo && 
-            n.getEstadoNotificacion() == EstadoNotificacionEnum.ENVIADA
-        ));
+        verify(notificacionRepository, times(1)).save(
+                argThat(n ->
+                Objects.equals(
+                        n.getUsuario().getIdUsuario(), idUsuario) &&
+                        n.getTipoNotificacion() == tipo &&
+                        n.getEstadoNotificacion() == EstadoNotificacionEnum.ENVIADA
+                )
+        );
     }
 
     /**
@@ -495,7 +498,7 @@ class NotificacionServiceTest {
             notificacionService.generarNotificacion(idUsuario, TipoNotificacionEnum.BIENVENIDA);
         });
         // - Verificamos que no se haya intentado guardar ninguna notificación
-        verify(notificacionRepository, never()).save(any());
+        verifyNoInteractions(notificacionRepository);
     }
 
     /**
@@ -512,6 +515,8 @@ class NotificacionServiceTest {
         // When & Then
         // - Verificamos que se lance la excepción esperada al llamar al servicio con ID nulo
         assertThrows(IllegalArgumentException.class, () -> notificacionService.generarNotificacion(null, TipoNotificacionEnum.BIENVENIDA));
+        // - Verificamos que no se haya intentado guardar ninguna notificación
+        verifyNoInteractions(notificacionRepository);
     }
 
     /**
@@ -535,5 +540,9 @@ class NotificacionServiceTest {
         // When & Then
         // - Verificamos que se lance la excepción de RuntimeException esperada
         assertThrows(RuntimeException.class, () -> notificacionService.generarNotificacion(idUsuario, TipoNotificacionEnum.BIENVENIDA));
+        // - Verificamos que se haya buscado el usuario una vez
+        verify(usuarioRepository, times(1)).findById(idUsuario);
+        // - Verificamos que se haya intentado guardar la notificación una vez
+        verify(notificacionRepository, times(1)).save(any());
     }
 }
