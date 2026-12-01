@@ -34,7 +34,10 @@ Main Path: `src/main/java/tfg/funkomania/funkomania_api`
 - **QA & Testing**:
   - Test specifications (written in Spanish) live in `docs/qa/`.
   - Automated tests live in `src/test/java/tfg/funkomania/funkomania_api`.
-  - When asked to generate or verify unit tests, ALWAYS use `test-generation-skill` and NEVER modify production code in `src/main/java/`.
+  - When asked to generate or verify unit tests, ALWAYS use `test-generation-skill`.
+  - If multiple specification files are provided for a single service, the skill will consolidate them into a single test class.
+  - If a discrepancy is found between the production code and the QA specification, the agent must stop and ask for confirmation before proceeding.
+  - NEVER modify production code in `src/main/java/`.
 
 ## Key Constraints & Quirks
 - **JWT**: Ensure `JWT_SECRET` is set in `.env`.
@@ -43,7 +46,7 @@ Main Path: `src/main/java/tfg/funkomania/funkomania_api`
     - Entities: `src/main/java/tfg/funkomania/funkomania_api/persistence/entities`
     - Services: `src/main/java/tfg/funkomania/funkomania_api/services`
     - DTOs: Organized by type (e.g., `dtos/carrito_dtos`).
-- Do not modify `init.sql` unless explicitly instructed.
+- Do not modify `init.sql` or `pom.xml` unless explicitly instructed.
 - Never read and write to the database directly;
 - Do not execute destructive operations (like `DELETE` or `DROP`) on the database without proper authorization and backups.
 - Do not expose sensitive information (like JWT secrets or database credentials) in logs or error messages.
