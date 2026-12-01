@@ -9,7 +9,7 @@ Use this skill to generate unit tests for the backend. It translates Spanish `do
 
 ## Stack & Technologies
 - **JUnit 5**: `org.junit.jupiter.api.*` (use `Assertions.*` exclusively; do not mix with AssertJ)
-- **Mockito**: `org.mockito.*` (`MockitoExtension`, `@Mock`, `@InjectMocks`, `when`, `verify`, `verifyNoInteractions`)
+- **Mockito**: `org.mockito.*`
 - **Quick Execution Command**: `./mvnw test -Dtest=ClassNameTest`
 
 ## General Rules
@@ -36,10 +36,10 @@ Use this skill to generate unit tests for the backend. It translates Spanish `do
 - **Repository Interaction**: Use `verify(...)` to ensure repositories are queried the expected number of times and `verifyNoInteractions(...)` for early error cases.
 
 ## Mandatory Workflow
-1. **Analysis**: Read the production class and its corresponding DTOs before writing any test code. If the class is a service, the production class has "Impl" suffix in the name.
+1. **Analysis**: Read the production class and its corresponding DTOs before writing any test code. If the class is a service, the production class has "Impl" suffix in the name. If multiple specification files are analyzed for the same service, consolidate all scenarios into a single test class, ensuring each test method has a unique name based on the service method and the scenario. Before generating test code, explicitly extract and validate the allowed values of Enums and the structures of the involved DTOs/Entities to ensure that test data is strictly valid according to the current implementation.
 2. **Creation**: Generate the file in `src/test/java/tfg/funkomania/funkomania_api/` respecting the exact same package as the original class.
 3. **Verification**: Execute `./mvnw test -Dtest=ClassNameTest`.
-4. **Correction**: Fix any compilation errors or test failures in the test file before completing the task. If tests still fail after 3 attempts, stop and explain the root cause. The task is not considered complete until the test passes.
+4. **Correction**: Fix any compilation errors or test failures in the test file before completing the task. If an inconsistency is detected between the production code's behavior and the specification defined in `docs/qa/` (e.g., different exceptions, incorrect returns, or missing validations) during test generation or verification, the agent must stop immediately and ask the user for confirmation on how to proceed (fix the production code or adjust the specification). If tests still fail due to other reasons after 3 attempts, stop and explain the root cause. The task is not considered complete until the test passes.
 
 ## Example of a Test Class
 ```java
@@ -66,7 +66,7 @@ class [ServiceName]Test {
     }
 
     @Test
-    @DisplayName("Scenario 1: [Success Case Description]")
+    @DisplayName("Escenario 1: [Success Case Description]")
     void [methodName]_Success() {
         // Given
         // - Input data configuration and dependency mocks
@@ -89,7 +89,7 @@ class [ServiceName]Test {
     }
 
     @Test
-    @DisplayName("Scenario 2: [Error/Exception Case Description]")
+    @DisplayName("Escenario 2: [Error/Exception Case Description]")
     void [methodName]_Error() {
         // Given
         // - Configuration to simulate a repository failure or lack of data
@@ -103,7 +103,7 @@ class [ServiceName]Test {
     }
 
     @Test
-    @DisplayName("Scenario 3: [Database Error Case Description]")
+    @DisplayName("Escenario 3: [Database Error Case Description]")
     void [methodName]_DatabaseError() {
         // Given
         when(authentication.getName()).thenReturn("user@example.com");
