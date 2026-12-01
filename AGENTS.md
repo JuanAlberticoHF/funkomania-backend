@@ -35,9 +35,10 @@ Main Path: `src/main/java/tfg/funkomania/funkomania_api`
   - Test specifications (written in Spanish) live in `docs/qa/`.
   - Automated tests live in `src/test/java/tfg/funkomania/funkomania_api`.
   - When asked to generate or verify unit tests, ALWAYS use `test-generation-skill`.
-  - If multiple specification files are provided for a single service, the skill will consolidate them into a single test class.
+  - If multiple specification files are provided for a single service, the skill will consolidate them into a single test class. During consolidation, ensure each method strictly follows the `deberiaHacerAlgo_CuandoCondicion()` pattern, incorporating the specific scenario name (e.g., `deberiaLanzarException_CuandoProductoNoExiste`).
   - If a discrepancy is found between the production code and the QA specification, the agent must stop and ask for confirmation before proceeding.
   - NEVER modify production code in `src/main/java/`.
+- **Error Resolution Strategy**: If a test fails with a `Wanted but not invoked` error, first check if the production code modifies the object before saving. If the instance changed, use `any()` in the verification. If the logic is correct but the mock wasn't called, verify the `// Given` conditions and repository mock configurations.
 
 ## Key Constraints & Quirks
 - **JWT**: Ensure `JWT_SECRET` is set in `.env`.
