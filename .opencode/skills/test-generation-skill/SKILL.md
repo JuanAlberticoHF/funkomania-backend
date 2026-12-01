@@ -24,6 +24,8 @@ Use this skill to generate unit tests for the backend. It translates Spanish `do
   - `// Given`
   - `// When & Then`
 - **Planning**: A test developed based on a plan must not generate additional new tests.
+- **Edit Tool Context**: When using the `edit` tool, you must provide at least 3-5 lines of surrounding context in `oldString` to ensure it uniquely identifies the location. If multiple identical code blocks exist, use `replaceAll: true` or provide more specific context.
+- **Consolidation**: Consolidate all scenarios from multiple specification files into a single coherent test plan BEFORE beginning the `Creation` step. This ensures that the resulting test class has a unique method name for every scenario and follows a consistent structure.
 
 ## Layer-Specific Rules (Services)
 - **Prohibition**: It is strictly forbidden to use `@SpringBootTest` for the service layer.
@@ -33,7 +35,7 @@ Use this skill to generate unit tests for the backend. It translates Spanish `do
   - Annotate the concrete implementation class (`*Impl`, NOT the interface) with `@InjectMocks`.
 - **Security Isolation**: If the service reads `SecurityContextHolder`, mock `SecurityContext` and `Authentication` in `// Given` and call `SecurityContextHolder.clearContext()` in `@AfterEach`.
 - **DTOs & Entities**: Inspect the actual fields, Lombok annotations, constructors, or `record` components of the involved DTOs/entities before instantiating them in `// Given`.
-- **Repository Interaction**: Use `verify(...)` to ensure repositories are queried the expected number of times and `verifyNoInteractions(...)` for early error cases.
+- **Repository Interaction**: Use `verify(...)` to ensure repositories are queried the expected number of times and `verifyNoInteractions(...)` for early error cases. Use `any(Entity.class)` for `save()` or `update()` methods in `verify()` calls, especially when the service modifies the object or returns a different instance than the one created in the `// Given` block. This avoids 'Wanted but not invoked' errors caused by object identity mismatches.
 
 ## Mandatory Workflow
 1. **Analysis**: Read the production class and its corresponding DTOs before writing any test code. If the class is a service, the production class has "Impl" suffix in the name. If multiple specification files are analyzed for the same service, consolidate all scenarios into a single test class, ensuring each test method has a unique name based on the service method and the scenario. Before generating test code, explicitly extract and validate the allowed values of Enums and the structures of the involved DTOs/Entities to ensure that test data is strictly valid according to the current implementation.
