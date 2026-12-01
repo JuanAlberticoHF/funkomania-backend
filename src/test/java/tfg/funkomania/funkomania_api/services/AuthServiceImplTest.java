@@ -7,7 +7,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.authentication.*;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,6 +25,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
+/**
+ * <p>Clase de prueba unitaria para el servicio {@link AuthServiceImpl}.</p>
+ *
+ * @author JuanAlbeticoHF
+ * @version 1.0.1
+ * @since 1.1.0-SNAPSHOT-3
+ */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Unit tests for the AuthServiceImpl class")
 class AuthServiceImplTest {

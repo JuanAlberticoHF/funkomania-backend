@@ -28,6 +28,13 @@ import static org.mockito.Mockito.*;
 
 import org.mockito.junit.jupiter.MockitoExtension;
 
+/**
+ * <p>Clase de prueba unitaria para el servicio {@link UsuarioServiceImpl}.</p>
+ *
+ * @author JuanAlbeticoHF
+ * @version 1.0.0
+ * @since 1.1.0-SNAPSHOT-3
+ */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Unit tests for the UsuarioServiceImpl class")
 class UsuarioServiceImplTest {
