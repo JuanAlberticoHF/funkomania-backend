@@ -11,6 +11,7 @@ import tfg.funkomania.funkomania_api.exceptions.custom_exceptions.*;
 import tfg.funkomania.funkomania_api.persistence.entities.*;
 import tfg.funkomania.funkomania_api.persistence.enums.EstadoCarritoEnum;
 import tfg.funkomania.funkomania_api.persistence.repositories.*;
+import tfg.funkomania.funkomania_api.utils.ServiceUtils;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -21,7 +22,7 @@ import java.util.List;
  * <p>Esta clase implementa la interfaz {@link CarritoService}.</p>
  *
  * @author JuanAlbeticoHF
- * @version 1.0.2
+ * @version 1.1.0
  * @since 0.7.0
  */
 @Service
@@ -49,13 +50,17 @@ public class CarritoServiceImpl implements CarritoService {
     /** EntityManager para forzar operaciones y vaciar el contexto */
     private final EntityManager entityManager;
 
+    /** Utilidad para obtener el usuario autenticado */
+    private final ServiceUtils serviceUtils;
+
     public CarritoServiceImpl(ICarritoRepository carritoRepository,
                               IDetalleCarritoRepository detalleCarritoRepository,
                               IVistaCarritoContenidoRepository vistaCarritoContenidoRepository,
                               IVistaCarritoTotalesRepository vistaCarritoTotalesRepository,
                               IUsuarioRepository usuarioRepository,
                               IProductoRepository productoRepository,
-                              EntityManager entityManager) {
+                              EntityManager entityManager,
+                              ServiceUtils serviceUtils) {
         this.carritoRepository = carritoRepository;
         this.detalleCarritoRepository = detalleCarritoRepository;
         this.vistaCarritoContenidoRepository = vistaCarritoContenidoRepository;
@@ -63,6 +68,7 @@ public class CarritoServiceImpl implements CarritoService {
         this.usuarioRepository = usuarioRepository;
         this.productoRepository = productoRepository;
         this.entityManager = entityManager;
+        this.serviceUtils = serviceUtils;
     }
 
     @Transactional
@@ -70,7 +76,7 @@ public class CarritoServiceImpl implements CarritoService {
     public VistaCarritoTotalesContenidoDTOId obtenerCarritoCompletoUsuario() {
         log.info("Obteniendo carrito completo del usuario.");
         // Obtenemos usuario autenticado desde el contexto de seguridad de Spring Security
-        Usuario usuario = obtenerUsuarioAutenticado();
+        Usuario usuario = serviceUtils.obtenerUsuarioAutenticado();
 
         // Comprobamos que el usuario tenga un carrito creado
         Carrito carritoUsuario = usuario.getCarrito();
@@ -95,7 +101,7 @@ public class CarritoServiceImpl implements CarritoService {
         if (cantidad == null) cantidad = 1;
 
         // Obtenemos usuario autenticado desde el contexto de seguridad de Spring Security
-        Usuario usuario = obtenerUsuarioAutenticado();
+        Usuario usuario = serviceUtils.obtenerUsuarioAutenticado();
 
         // Comprobamos que el usuario tenga un carrito creado
         Carrito carritoUsuario = usuario.getCarrito();
@@ -145,7 +151,7 @@ public class CarritoServiceImpl implements CarritoService {
                 "Producto deseado no encontrado"));
 
         // Obtenemos usuario autenticado desde el contexto de seguridad de Spring Security
-        Usuario usuario = obtenerUsuarioAutenticado();
+        Usuario usuario = serviceUtils.obtenerUsuarioAutenticado();
 
         // Comprobamos que el usuario tenga un carrito creado
         Carrito carritoUsuario = usuario.getCarrito();
@@ -188,7 +194,7 @@ public class CarritoServiceImpl implements CarritoService {
                 .orElseThrow(() -> new ProductoNotFoundException("Producto deseado no encontrado"));
 
         // Obtenemos usuario autenticado desde el contexto de seguridad de Spring Security
-        Usuario usuario = obtenerUsuarioAutenticado();
+        Usuario usuario = serviceUtils.obtenerUsuarioAutenticado();
 
         // Comprobamos que el usuario tenga un carrito creado
         Carrito carritoUsuario = usuario.getCarrito();
@@ -224,7 +230,7 @@ public class CarritoServiceImpl implements CarritoService {
     public VistaCarritoTotalesContenidoDTOId vaciarCarrito() {
         log.info("Vaciando carrito de compras del usuario.");
         // Obtenemos usuario autenticado desde el contexto de seguridad de Spring Security
-        Usuario usuario = obtenerUsuarioAutenticado();
+        Usuario usuario = serviceUtils.obtenerUsuarioAutenticado();
 
         // Comprobamos que el usuario tenga un carrito creado
         Carrito carritoUsuario = usuario.getCarrito();
@@ -296,25 +302,4 @@ public class CarritoServiceImpl implements CarritoService {
         }
         return usuario;
     }
-
-    /**
-     * Metodo auxiliar para obtener el usuario autenticado.
-     * @return El usuario autenticado.
-     * @throws NullEmailAutenticationException Si el email obtenido del contexto de seguridad es nulo.
-     * @throws UsuarioNotFoundException Si no se encuentra un usuario con el email obtenido
-     */
-    private Usuario obtenerUsuarioAutenticado(){
-        // Obtenemos el email del usuario autenticado desde el contexto de seguridad de Spring Security
-        final String email = SecurityContextHolder.getContext().getAuthentication().getName();
-
-        // Validamos que el email no sea nulo antes de continuar
-        if (email == null) throw new NullEmailAutenticationException(
-                "El email obtenido es nulo por problemas de autenticación, no se puede obtener las direcciones");
-
-        // Devolvemos al usuario autenticado
-        return usuarioRepository.findUsuarioByEmail(email)
-                .orElseThrow(() -> new UsuarioNotFoundException(
-                        "No se encontró un usuario con el email del usuario autenticado: " + email));
-    }
-
 }
