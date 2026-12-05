@@ -1,6 +1,8 @@
 # Funkomania Backend
 
-> Versión: 1.1.0-SNAPSHOT-2
+![Banner Funkomania Backend.png](banner.png)
+
+> Versión: 1.0.1
 
 Funkomania es proyecto de e-commerce de figuras Funko Pop! desarrollado con Spring Boot y MySQL. El proyecto en general
 incluye tanto el backend como el frontend, pero este repositorio se centra exclusivamente en el desarrollo del backend.
