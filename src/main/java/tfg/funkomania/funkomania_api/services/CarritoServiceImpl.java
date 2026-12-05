@@ -1,21 +1,14 @@
 package tfg.funkomania.funkomania_api.services;
 
 import jakarta.persistence.EntityManager;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.transaction.annotation.Transactional;
-import tfg.funkomania.funkomania_api.dtos.carrito_dtos.VistaCarritoContenidoDTOId;
 import tfg.funkomania.funkomania_api.dtos.carrito_dtos.VistaCarritoTotalesContenidoDTOId;
 import tfg.funkomania.funkomania_api.exceptions.custom_exceptions.*;
 import tfg.funkomania.funkomania_api.persistence.entities.*;
-import tfg.funkomania.funkomania_api.persistence.enums.EstadoCarritoEnum;
 import tfg.funkomania.funkomania_api.persistence.repositories.*;
 import tfg.funkomania.funkomania_api.utils.ServiceUtils;
-
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
-import java.util.List;
 
 /**
  * <p>Servicio para gestionar el carrito de compras de un usuario en la aplicación.</p>
@@ -35,15 +28,6 @@ public class CarritoServiceImpl implements CarritoService {
     /** Repositorio de operaciones para la entidad DetalleCarrito */
     private final IDetalleCarritoRepository detalleCarritoRepository;
 
-    /** Repositorio de operaciones para la vista VistaCarritoTotales */
-    private final IVistaCarritoContenidoRepository vistaCarritoContenidoRepository;
-
-    /** Repositorio de operaciones para la vista VistaCarritoTotales */
-    private final IVistaCarritoTotalesRepository vistaCarritoTotalesRepository;
-
-    /** Repositorio para obtener al usuario */
-    private final IUsuarioRepository usuarioRepository;
-
     /** Repositorio para obtener al producto */
     private final IProductoRepository productoRepository;
 
@@ -55,17 +39,11 @@ public class CarritoServiceImpl implements CarritoService {
 
     public CarritoServiceImpl(ICarritoRepository carritoRepository,
                               IDetalleCarritoRepository detalleCarritoRepository,
-                              IVistaCarritoContenidoRepository vistaCarritoContenidoRepository,
-                              IVistaCarritoTotalesRepository vistaCarritoTotalesRepository,
-                              IUsuarioRepository usuarioRepository,
                               IProductoRepository productoRepository,
                               EntityManager entityManager,
                               ServiceUtils serviceUtils) {
         this.carritoRepository = carritoRepository;
         this.detalleCarritoRepository = detalleCarritoRepository;
-        this.vistaCarritoContenidoRepository = vistaCarritoContenidoRepository;
-        this.vistaCarritoTotalesRepository = vistaCarritoTotalesRepository;
-        this.usuarioRepository = usuarioRepository;
         this.productoRepository = productoRepository;
         this.entityManager = entityManager;
         this.serviceUtils = serviceUtils;
@@ -82,11 +60,11 @@ public class CarritoServiceImpl implements CarritoService {
         Carrito carritoUsuario = usuario.getCarrito();
 
         if (carritoUsuario == null) {
-            usuario = crearCarritoParaUsuario(usuario);
+            usuario = serviceUtils.crearCarritoParaUsuario(usuario);
             carritoUsuario = usuario.getCarrito();
         }
         // Devolvemos el carrito completo del usuario
-        return obtenerCarritoCompletoDelUsuario(usuario.getIdUsuario(), carritoUsuario.getIdCarrito());
+        return serviceUtils.obtenerCarritoCompletoDelUsuario(usuario.getIdUsuario(), carritoUsuario.getIdCarrito());
     }
 
     @Transactional
@@ -107,7 +85,7 @@ public class CarritoServiceImpl implements CarritoService {
         Carrito carritoUsuario = usuario.getCarrito();
 
         if (carritoUsuario == null) {
-            usuario = crearCarritoParaUsuario(usuario);
+            usuario = serviceUtils.crearCarritoParaUsuario(usuario);
             carritoUsuario = usuario.getCarrito();
         }
 
@@ -139,7 +117,7 @@ public class CarritoServiceImpl implements CarritoService {
         entityManager.clear();
 
         // Devolvemos el carrito completo del usuario con el producto actualizado
-        return obtenerCarritoCompletoDelUsuario(usuario.getIdUsuario(), carritoUsuario.getIdCarrito());
+        return serviceUtils.obtenerCarritoCompletoDelUsuario(usuario.getIdUsuario(), carritoUsuario.getIdCarrito());
     }
 
     @Transactional
@@ -182,7 +160,7 @@ public class CarritoServiceImpl implements CarritoService {
         }
 
         // Devolvemos el carrito completo del usuario con el producto actualizado o sin actualizar
-        return obtenerCarritoCompletoDelUsuario(usuario.getIdUsuario(), carritoUsuario.getIdCarrito());
+        return serviceUtils.obtenerCarritoCompletoDelUsuario(usuario.getIdUsuario(), carritoUsuario.getIdCarrito());
     }
 
     @Transactional
@@ -222,7 +200,7 @@ public class CarritoServiceImpl implements CarritoService {
         entityManager.clear();
 
         // Devolvemos la información actualizada del carrito del usuario sin el producto eliminado
-        return obtenerCarritoCompletoDelUsuario(usuario.getIdUsuario(), carritoUsuario.getIdCarrito());
+        return serviceUtils.obtenerCarritoCompletoDelUsuario(usuario.getIdUsuario(), carritoUsuario.getIdCarrito());
     }
 
     @Transactional
@@ -249,57 +227,6 @@ public class CarritoServiceImpl implements CarritoService {
         entityManager.clear();
 
         // Devolvemos la información actualizada del carrito del usuario sin productos
-        return obtenerCarritoCompletoDelUsuario(usuario.getIdUsuario(), carritoUsuario.getIdCarrito());
-    }
-
-    /**
-     * Metodo para obtener el carrito completo del usuario.
-     * @param idUsuario Id del usuario del que se desea obtener el carrito completo.
-     * @param idCarrito Id del carrito del que se desea obtener el carrito completo.
-     * @return VistaCarritoTotalesContenidoDTOId con el carrito completo del usuario.
-     */
-    private VistaCarritoTotalesContenidoDTOId obtenerCarritoCompletoDelUsuario(Long idUsuario, Long idCarrito) {
-        // Obtenemos el contenido del carrito del usuario
-        List<VistaCarritoContenidoDTOId> listaContenidoCarrito =
-                vistaCarritoContenidoRepository.findVistaCarritoContenidosByIdUsuario(idUsuario)
-                        .stream().map(VistaCarritoContenidoDTOId::new).toList();
-
-        // Obtenemos el total del carrito del usuario o si esta vacío creamos un VistaCarritoTotales con totales a 0
-        VistaCarritoTotales carritoTotales = vistaCarritoTotalesRepository.findByIdCarrito(idCarrito)
-                .orElse(VistaCarritoTotales.builder()
-                        .idCarrito(idCarrito)
-                        .idUsuario(idUsuario)
-                        .totalArticulosDiferentes(0)
-                        .totalUnidadesFisicas(0)
-                        .baseImponible(BigDecimal.ZERO)
-                        .totalAPagar(BigDecimal.ZERO)
-                        .build());
-
-        // Construimos y devolvemos el DTO con el contenido y el total del carrito del usuario
-        return new VistaCarritoTotalesContenidoDTOId(listaContenidoCarrito, carritoTotales);
-    }
-
-    /**
-     * Metodo auxiliar para crear un nuevo carrito para un usuario dado.
-     * @param usuario El usuario para el cual se creará el carrito.
-     * @return El carrito creado para el usuario.
-     */
-    private Usuario crearCarritoParaUsuario(Usuario usuario) {
-        if (usuario.getCarrito() == null) {
-            Carrito nuevoCarrito = Carrito.builder()
-                    .idCarrito(null) // El ID se generará automáticamente al guardar el carrito
-                    .usuario(usuario)
-                    .fechaCreacion(LocalDateTime.now())
-                    .fechaActualizacion(LocalDateTime.now())
-                    .estado(EstadoCarritoEnum.ACTIVO).build();
-
-            // Asociamos el nuevo carrito al usuario
-            usuario.setCarrito(nuevoCarrito);
-
-            // Guardamos el usuario con el nuevo carrito asociado
-            // Devolvemos el carrito del usuario guardado, que ahora incluye el nuevo carrito creado
-            return usuarioRepository.save(usuario);
-        }
-        return usuario;
+        return serviceUtils.obtenerCarritoCompletoDelUsuario(usuario.getIdUsuario(), carritoUsuario.getIdCarrito());
     }
 }
