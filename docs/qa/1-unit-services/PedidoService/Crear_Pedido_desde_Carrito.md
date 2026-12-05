@@ -15,7 +15,7 @@ CrearPedidoResponseDTO crearPedidoDesdeCarrito(CrearPedidoRequestDTO datosCrearP
 ### Implementación
 ```java
 public CrearPedidoResponseDTO crearPedidoDesdeCarrito(CrearPedidoRequestDTO datosCrearPedido) {
-    Usuario usuario = obtenerUsuarioAutenticado();
+    Usuario usuario = serviceUtils.obtenerUsuarioAutenticado();
     Carrito carritoUsuario = usuario.getCarrito();
     if (carritoUsuario.getDetalleCarrito().isEmpty()) {
         throw new CarritoVacioException("El carrito de compras está vacío. No se puede crear un pedido.");
