@@ -147,6 +147,7 @@ Verificar que al proporcionar la información del pedido necesaria este se crea.
 - **GIVEN**:
   - `usuarioRepository.findById(1)` retorna `Optional.of(usuario)`.
   - `direccionRepository.findById(2)` retorna `Optional.of(direccion)` (donde `direccion.getUsuario().getIdUsuario()` es 2).
+  - `metodoPagoRepository.findById(3)` retorna `Optional.of(metodoPago)`.
 - **WHEN**:
   - `pedidoServiceImpl.crearPedidoParaUsuario(datos)` es invocado.
 - **THEN**:
@@ -154,7 +155,7 @@ Verificar que al proporcionar la información del pedido necesaria este se crea.
   - `assertEquals("La dirección no pertenece al usuario especificado", exception.getMessage())`
   - `verify(usuarioRepository, times(1)).findById(1)`
   - `verify(direccionRepository, times(1)).findById(2)`
-  - `verifyNoInteractions(metodoPagoRepository)`
+  - `verify(metodoPagoRepository, times(1)).findById(3)`
   - `verifyNoInteractions(pedidoRepository)`
 
 ### Escenario 6: Crear pedido - Producto no encontrado
