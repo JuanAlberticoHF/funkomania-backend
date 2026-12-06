@@ -1,3 +1,7 @@
+---
+estado: finalizado
+---
+
 ## DESCRIPCIÓN
 
 Actualiza los datos del usuario autenticado con la información proporcionada en el DTO de actualización.

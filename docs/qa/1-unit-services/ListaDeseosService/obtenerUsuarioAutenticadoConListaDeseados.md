@@ -1,3 +1,7 @@
+---
+estado: finalizado
+---
+
 # Planificación: AUX - Obtener Usuario Autenticado Con Lista de Deseados
 
 ## DESCRIPCIÓN

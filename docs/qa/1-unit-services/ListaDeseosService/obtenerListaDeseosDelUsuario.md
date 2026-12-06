@@ -1,3 +1,7 @@
+---
+estado: finalizado
+---
+
 # Planificación: Obtener lista de deseos del usuario
 
 ## DESCRIPCIÓN

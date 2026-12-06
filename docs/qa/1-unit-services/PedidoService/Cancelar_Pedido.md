@@ -1,6 +1,7 @@
 ---
-estado: pendiente de revisar
+estado: finalizado
 ---
+
 # Cancelar Pedido
 
 ## Descripción

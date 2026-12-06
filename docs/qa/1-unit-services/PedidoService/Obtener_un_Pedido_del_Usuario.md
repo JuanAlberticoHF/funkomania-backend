@@ -1,6 +1,7 @@
 ---
-estado: revisado
+estado: finalizado
 ---
+
 # Obtener un Pedido del Usuario
 
 ## Descripción

@@ -1,6 +1,7 @@
 ---
-estado: revisado
+estado: finalizado
 ---
+
 ## DESCRIPCIÓN
 
 Actualiza la cantidad de un producto específico en el carrito del usuario.

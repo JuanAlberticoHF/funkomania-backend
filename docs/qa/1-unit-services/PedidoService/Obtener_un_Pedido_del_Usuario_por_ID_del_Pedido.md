@@ -1,6 +1,7 @@
 ---
-estado: pendiente de revisar
+estado: finalizado
 ---
+
 # Obtener un Pedido del Usuario por ID del Pedido
 
 ## Descripción

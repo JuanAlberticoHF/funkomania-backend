@@ -1,6 +1,7 @@
 ---
-estado: revisado
+estado: finalizado
 ---
+
 ## DESCRIPCIÓN
 
 Agrega un producto al carrito del usuario, especificando el ID del producto y la cantidad deseada.

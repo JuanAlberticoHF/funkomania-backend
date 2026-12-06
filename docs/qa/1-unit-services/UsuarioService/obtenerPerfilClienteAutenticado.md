@@ -1,3 +1,7 @@
+---
+estado: finalizado
+---
+
 ## DESCRIPCIÓN
 
 Obtiene los datos del perfil del cliente autenticado.

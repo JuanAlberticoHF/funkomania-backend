@@ -1,5 +1,5 @@
 ---
-estado: pendiente de revisar
+estado: finalizado
 ---
 # Activar una dirección
  

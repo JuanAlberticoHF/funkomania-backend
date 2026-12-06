@@ -1,3 +1,7 @@
+---
+estado: finalizado
+---
+
 # Planificación: Eliminar un Productos de la Lista Deseos del Usuario
 
 ## DESCRIPCIÓN

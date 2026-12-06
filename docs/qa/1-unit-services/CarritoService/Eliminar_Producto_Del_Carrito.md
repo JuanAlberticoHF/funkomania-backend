@@ -1,6 +1,7 @@
 ---
-estado: revisado
+estado: finalizado
 ---
+
 ## DESCRIPCIÓN
 
 Elimina un producto específico del carrito del usuario, utilizando el ID del producto para identificar cuál producto se desea eliminar.

@@ -1,3 +1,7 @@
+---
+estado: finalizado
+---
+
 # Planificación: Agregar Producto a Lista de Deseos del Usuario
 
 ## DESCRIPCIÓN

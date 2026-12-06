@@ -1,6 +1,7 @@
 ---
-estado: revisado
+estado: finalizado
 ---
+
 ## DESCRIPCIÓN
 
 Vacía el carrito del usuario eliminando todos sus elementos.

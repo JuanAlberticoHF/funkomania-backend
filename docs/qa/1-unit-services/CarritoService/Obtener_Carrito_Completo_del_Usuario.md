@@ -1,6 +1,7 @@
 ---
-estado: revisado
+estado: finalizado
 ---
+
 ## DESCRIPCIÓN
 
 Obtiene el carrito completo del usuario, incluyendo los totales y el contenido.

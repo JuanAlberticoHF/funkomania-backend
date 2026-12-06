@@ -1,3 +1,7 @@
+---
+estado: finalizado
+---
+
 ## DESCRIPCIÓN
 
 Obtiene una lista de todos los usuarios registrados en el sistema, con la opción de filtrar por un término de búsqueda.

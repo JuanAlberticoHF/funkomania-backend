@@ -1,6 +1,7 @@
 ---
-estado: pendiente de revisar
+estado: finalizado
 ---
+
 # Crear Pedido desde Carrito
 
 ## Descripción
