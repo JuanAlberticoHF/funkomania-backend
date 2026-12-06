@@ -7,7 +7,7 @@ estado: finalizado
 ## DESCRIPCIÓN
 Obtiene la lista de deseos del usuario autenticado.
 
-## CODIGO
+## CÓDIGO
 
 ### Interfaz
 ```java

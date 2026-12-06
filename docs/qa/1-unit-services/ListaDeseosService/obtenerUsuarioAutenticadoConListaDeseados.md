@@ -7,7 +7,7 @@ estado: finalizado
 ## DESCRIPCIÓN
 Método auxiliar para obtener el usuario autenticado con su lista de deseados.
 
-## CODIGO
+## CÓDIGO
 
 ### Interfaz
 No aplica (Método privado)

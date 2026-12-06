@@ -7,7 +7,7 @@ estado: finalizado
 ## DESCRIPCIÓN
 Agrega un producto a la lista de deseos del usuario autenticado.
 
-## CODIGO
+## CÓDIGO
 
 ### Interfaz
 ```java

@@ -6,7 +6,7 @@ estado: finalizado
 ## DESCRIPCIÓN
 Crea una nueva dirección para el usuario autenticado.
  
-## CODIGO
+## CÓDIGO
 ### Interfaz
 ```java
 void addDireccion(DireccionDTO direccion);

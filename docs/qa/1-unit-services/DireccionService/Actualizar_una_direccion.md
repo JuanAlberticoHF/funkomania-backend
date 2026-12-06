@@ -6,7 +6,7 @@ estado: finalizado
 ## DESCRIPCIÓN
 Actualiza una dirección existente del usuario autenticado.
  
-## CODIGO
+## CÓDIGO
 ### Interfaz
 ```java
 void updateDireccion(Long idDireccion, DireccionDTO direccion);

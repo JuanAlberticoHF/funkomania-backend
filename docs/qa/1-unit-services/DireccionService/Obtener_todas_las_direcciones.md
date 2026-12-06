@@ -6,7 +6,7 @@ estado: finalizado
 ## DESCRIPCIÓN
 Obtiene todas las direcciones del usuario autenticado.
  
-## CODIGO
+## CÓDIGO
 ### Interfaz
 ```java
 List<DireccionDTOId> getDirecciones();

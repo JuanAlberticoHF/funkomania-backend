@@ -6,7 +6,7 @@ estado: finalizado
 ## DESCRIPCIÓN
 Activa una dirección específica para el usuario autenticado, desactivando las demás.
  
-## CODIGO
+## CÓDIGO
 ### Interfaz
 ```java
 void activarDireccion(Long idDireccion);
@@ -35,7 +35,7 @@ public void activarDireccion(Long idDireccion) {
 - —
  
 ## OBJETIVO
-Verificar que se la dirección es valida, se obtiene el usuario y se activa la dirección.
+Verificar que se la dirección es válida, se obtiene el usuario y se activa la dirección.
  
 ### Escenario 1: Éxito - Se activa la dirección correctamente
 - **GIVEN**:

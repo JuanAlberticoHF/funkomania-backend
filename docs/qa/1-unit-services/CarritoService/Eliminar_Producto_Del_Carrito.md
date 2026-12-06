@@ -6,7 +6,7 @@ estado: finalizado
 
 Elimina un producto específico del carrito del usuario, utilizando el ID del producto para identificar cuál producto se desea eliminar.
 
-## CODIGO
+## CÓDIGO
 
 ### Interfaz
 

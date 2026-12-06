@@ -6,7 +6,7 @@ estado: finalizado
 
 Obtiene el carrito completo del usuario, incluyendo los totales y el contenido.
 
-## CODIGO
+## CÓDIGO
 
 ### Interfaz
 

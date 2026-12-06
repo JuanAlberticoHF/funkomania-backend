@@ -6,7 +6,7 @@ estado: finalizado
 
 Vacía el carrito del usuario eliminando todos sus elementos.
 
-## CODIGO
+## CÓDIGO
 
 ### Interfaz
 

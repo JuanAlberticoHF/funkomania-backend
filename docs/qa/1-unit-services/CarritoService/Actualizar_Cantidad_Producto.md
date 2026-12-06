@@ -6,7 +6,7 @@ estado: finalizado
 
 Actualiza la cantidad de un producto específico en el carrito del usuario.
 
-## CODIGO
+## CÓDIGO
 
 ### Interfaz
 

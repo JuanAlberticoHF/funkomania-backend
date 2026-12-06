@@ -6,7 +6,7 @@ estado: finalizado
 
 Obtiene los datos del perfil del cliente autenticado.
 
-## CODIGO
+## CÓDIGO
 
 ### Interfaz
 

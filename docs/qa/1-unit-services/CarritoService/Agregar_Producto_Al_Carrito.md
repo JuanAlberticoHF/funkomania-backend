@@ -6,7 +6,7 @@ estado: finalizado
 
 Agrega un producto al carrito del usuario, especificando el ID del producto y la cantidad deseada.
 
-## CODIGO
+## CÓDIGO
 
 ### Interfaz
 
