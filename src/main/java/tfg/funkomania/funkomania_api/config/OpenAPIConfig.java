@@ -19,7 +19,7 @@ import org.springframework.context.annotation.Configuration;
 @OpenAPIDefinition(
         info = @Info(
                 title = "Funkomania API",
-                version = "1.1.0-SNAPSHOT-2",
+                version = "1.1.0-PART1",
                 description = "Documentación de la API de Funkomania"
         )
 )
