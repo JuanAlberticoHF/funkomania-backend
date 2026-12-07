@@ -318,7 +318,7 @@ class ProductoServiceTest {
             // WHEN
             Page<VistaProductosCatalogoDTOId> result = productoService.getAllProductos(search, null, null, null, null, pageable);
 
-            // THEN - El método debe ejecutarse correctamente con solo búsqueda
+            // THEN - El metodo debe ejecutarse correctamente con solo búsqueda
             assertNotNull(result);
             verify(vistaProductoRepository, times(1)).findAll(any(Specification.class), eq(pageable));
         }
@@ -342,7 +342,7 @@ class ProductoServiceTest {
             // WHEN
             Page<VistaProductosCatalogoDTOId> result = productoService.getAllProductos(null, idCategoria, null, null, null, pageable);
 
-            // THEN - El método debe ejecutarse correctamente con solo categoría
+            // THEN - El metodo debe ejecutarse correctamente con solo categoría
             assertNotNull(result);
             verify(vistaProductoRepository, times(1)).findAll(any(Specification.class), eq(pageable));
         }
@@ -366,7 +366,7 @@ class ProductoServiceTest {
             // WHEN
             Page<VistaProductosCatalogoDTOId> result = productoService.getAllProductos(null, null, precioMin, null, null, pageable);
 
-            // THEN - El método debe ejecutarse correctamente con solo precio mínimo
+            // THEN - El metodo debe ejecutarse correctamente con solo precio mínimo
             assertNotNull(result);
             verify(vistaProductoRepository, times(1)).findAll(any(Specification.class), eq(pageable));
         }
@@ -390,7 +390,7 @@ class ProductoServiceTest {
             // WHEN
             Page<VistaProductosCatalogoDTOId> result = productoService.getAllProductos(null, null, null, precioMax, null, pageable);
 
-            // THEN - El método debe ejecutarse correctamente con solo precio máximo
+            // THEN - El metodo debe ejecutarse correctamente con solo precio máximo
             assertNotNull(result);
             verify(vistaProductoRepository, times(1)).findAll(any(Specification.class), eq(pageable));
         }
@@ -415,7 +415,7 @@ class ProductoServiceTest {
             // WHEN
             Page<VistaProductosCatalogoDTOId> result = productoService.getAllProductos(null, null, null, null, oferta, pageable);
 
-            // THEN - El método debe ejecutarse correctamente con solo filtro de oferta
+            // THEN - El metodo debe ejecutarse correctamente con solo filtro de oferta
             assertNotNull(result);
             assertEquals(2, result.getSize()); // Solo productos en oferta
             verify(vistaProductoRepository, times(1)).findAll(any(Specification.class), eq(pageable));
@@ -548,9 +548,9 @@ class ProductoServiceTest {
             Pageable pageable = PageRequest.of(0, 10);
 
             // ServiceUtils.getVistaProductosCatalogoSpecifications lanza NPE cuando recibe parámetros nulos (search, idCategoria, precioMin, precioMax)
-            // El método no llega a acceder al repositorio
+            // El metodo no llega a acceder al repositorio
 
-            // When & Then - El método debe lanzar NullPointerException cuando search es null
+            // When & Then - El metodo debe lanzar NullPointerException cuando search es null
             assertThrows(NullPointerException.class, () ->
                     productoService.getAllProductosEnOfertaActivos(null, idCategoria, precioMin, precioMax, pageable)
             );
@@ -567,7 +567,7 @@ class ProductoServiceTest {
 
             // ServiceUtils.getVistaProductosCatalogoSpecifications lanza NPE cuando recibe parámetros nulos
 
-            // When & Then - El método debe lanzar NullPointerException cuando idCategoria es null
+            // When & Then - El metodo debe lanzar NullPointerException cuando idCategoria es null
             assertThrows(NullPointerException.class, () ->
                     productoService.getAllProductosEnOfertaActivos(search, null, precioMin, precioMax, pageable)
             );
@@ -584,7 +584,7 @@ class ProductoServiceTest {
 
             // ServiceUtils.getVistaProductosCatalogoSpecifications lanza NPE cuando recibe parámetros nulos
 
-            // When & Then - El método debe lanzar NullPointerException cuando precioMin es null
+            // When & Then - El metodo debe lanzar NullPointerException cuando precioMin es null
             assertThrows(NullPointerException.class, () ->
                     productoService.getAllProductosEnOfertaActivos(search, idCategoria, null, precioMax, pageable)
             );
@@ -601,7 +601,7 @@ class ProductoServiceTest {
 
             // ServiceUtils.getVistaProductosCatalogoSpecifications lanza NPE cuando recibe parámetros nulos
 
-            // When & Then - El método debe lanzar NullPointerException cuando precioMax es null
+            // When & Then - El metodo debe lanzar NullPointerException cuando precioMax es null
             assertThrows(NullPointerException.class, () ->
                     productoService.getAllProductosEnOfertaActivos(search, idCategoria, precioMin, null, pageable)
             );
@@ -884,7 +884,7 @@ class ProductoServiceTest {
             // Mock de existsById(null) debe devolver false para que el servicio lance ProductoNotFoundException
             when(productoRepository.existsById(null)).thenReturn(false);
 
-            // WHEN & THEN - El método lanza ProductoNotFoundException porque existsById(null) devuelve false
+            // WHEN & THEN - El metodo lanza ProductoNotFoundException porque existsById(null) devuelve false
             assertThrows(ProductoNotFoundException.class, () -> productoService.updateProducto(null, productoDTO));
             verify(productoRepository, times(1)).existsById(null);
             verifyNoInteractions(categoriaRepository);
@@ -899,7 +899,7 @@ class ProductoServiceTest {
 
             when(productoRepository.existsById(idProducto)).thenReturn(true);
 
-            // WHEN & THEN - El método lanza NullPointerException al intentar acceder a productoDTO.getIdCategoria()
+            // WHEN & THEN - El metodo lanza NullPointerException al intentar acceder a productoDTO.getIdCategoria()
             assertThrows(NullPointerException.class, () -> productoService.updateProducto(idProducto, null));
             verify(productoRepository, times(1)).existsById(idProducto);
             verifyNoInteractions(categoriaRepository);
@@ -997,7 +997,7 @@ class ProductoServiceTest {
             // GIVEN
             when(productoRepository.existsById(null)).thenThrow(new NullPointerException());
 
-            // WHEN & THEN - El método lanza NullPointerException porque existsById(null) throws NPE
+            // WHEN & THEN - El metodo lanza NullPointerException porque existsById(null) throws NPE
             assertThrows(NullPointerException.class, () -> productoService.deleteProducto(null));
             verify(productoRepository, times(1)).existsById(null);
         }
