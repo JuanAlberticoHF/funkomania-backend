@@ -12,7 +12,7 @@ import java.util.List;
  * Define los métodos para realizar operaciones relacionadas con las categorías de productos.
  *
  * @author JuanAlbeticoHF
- * @version 1.2.0
+ * @version 1.2.1
  * @since 0.2.0
  */
 public interface CategoriaService {
@@ -42,9 +42,9 @@ public interface CategoriaService {
     void crearCategoria(CategoriaDTORequest categoriaDTORequest);
 
     /**
-     * Elimina una categoría del sistema por su ID.
-     * @param idCategoria El ID de la categoría que se desea eliminar.
-     * @param categoriaDTORequest El objeto CategoriaDTORequest que contiene el ID de la categoría a eliminar.
+     * Actualiza una categoría existente en el sistema a partir de su ID y un objeto CategoriaDTORequest.
+     * @param idCategoria El ID de la categoría que se desea actualizar.
+     * @param categoriaDTORequest El objeto CategoriaDTORequest que contiene la información actualizada de la categoría.
      */
     void actualizarCategoria(Long idCategoria, CategoriaDTORequest categoriaDTORequest);
 

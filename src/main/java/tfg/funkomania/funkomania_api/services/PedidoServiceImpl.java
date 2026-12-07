@@ -2,7 +2,6 @@ package tfg.funkomania.funkomania_api.services;
 
 import jakarta.persistence.EntityManager;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,6 +13,7 @@ import tfg.funkomania.funkomania_api.persistence.enums.EstadoPedidoEnum;
 import tfg.funkomania.funkomania_api.persistence.enums.TipoNotificacionEnum;
 import tfg.funkomania.funkomania_api.persistence.repositories.*;
 import tfg.funkomania.funkomania_api.persistence.specifications.PedidosAdminSpecification;
+import tfg.funkomania.funkomania_api.utils.ServiceUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,7 +24,7 @@ import java.util.Objects;
  * <p>Esta clase implementa la interfaz {@link PedidoService} y {@link PedidoAdminService}.</p>
  *
  * @author JuanAlbeticoHF
- * @version 1.0.10
+ * @version 1.1.0
  * @since 0.7.0
  */
 @Service
@@ -67,6 +67,9 @@ public class PedidoServiceImpl implements PedidoService, PedidoAdminService {
     /** Repositorio para acceder a los pedidos */
     private final IVistaPedidosAdminRepository vistaPedidosAdminRepository;
 
+    /** Utilidad para obtener el usuario autenticado y otras funciones auxiliares. */
+    private final ServiceUtils serviceUtils;
+
     public PedidoServiceImpl(IVistaHistorialPedidosUsuarioRepository vistaHistorialPedidosUsuarioRepository,
                              IUsuarioRepository usuarioRepository,
                              IPedidoRepository pedidoRepository,
@@ -78,7 +81,8 @@ public class PedidoServiceImpl implements PedidoService, PedidoAdminService {
                              IVistaPedidosAdminRepository vistaPedidosAdminRepository,
                              IDireccionRepository direccionRepository,
                              IMetodoPagoRepository metodoPagoRepository,
-                             IProductoRepository productoRepository) {
+                             IProductoRepository productoRepository,
+                             ServiceUtils serviceUtils) {
         this.vistaHistorialPedidosUsuarioRepository = vistaHistorialPedidosUsuarioRepository;
         this.usuarioRepository = usuarioRepository;
         this.pedidoRepository = pedidoRepository;
@@ -91,6 +95,7 @@ public class PedidoServiceImpl implements PedidoService, PedidoAdminService {
         this.direccionRepository = direccionRepository;
         this.metodoPagoRepository = metodoPagoRepository;
         this.productoRepository = productoRepository;
+        this.serviceUtils = serviceUtils;
     }
 
     @Transactional
@@ -98,7 +103,7 @@ public class PedidoServiceImpl implements PedidoService, PedidoAdminService {
     public CrearPedidoResponseDTO crearPedidoDesdeCarrito(CrearPedidoRequestDTO datosCrearPedido) {
         log.info("Creando pedido desde el carrito para usuario autenticado.");
         // Obtenemos usuario autenticado desde el contexto de seguridad de Spring Security
-        Usuario usuario = obtenerUsuarioAutenticado();
+        Usuario usuario = serviceUtils.obtenerUsuarioAutenticado();
 
         // Comprobamos que el usuario tenga un carrito creado
         Carrito carritoUsuario = usuario.getCarrito();
@@ -140,7 +145,7 @@ public class PedidoServiceImpl implements PedidoService, PedidoAdminService {
     public List<VistaHistorialPedidosUsuarioDTOId> obtenerPedidosUsuario() {
         log.info("Obteniendo historial de pedidos del usuario autenticado.");
         // Obtenemos al usuario autenticado
-        Usuario usuario = obtenerUsuarioAutenticado();
+        Usuario usuario = serviceUtils.obtenerUsuarioAutenticado();
 
         // Obtenemos la lista de pedidos y la devolvemos
         return vistaHistorialPedidosUsuarioRepository.findByIdUsuario(usuario.getIdUsuario())
@@ -154,7 +159,7 @@ public class PedidoServiceImpl implements PedidoService, PedidoAdminService {
         pedidoRepository.findById(idPedido).orElseThrow(() -> new PedidoNotFoundException("El pedido no existe"));
 
         // Obtenemos al usuario autenticado
-        Usuario usuario = obtenerUsuarioAutenticado();
+        Usuario usuario = serviceUtils.obtenerUsuarioAutenticado();
 
         // Obtenemos la información del pedido
         VistaPedidoTotales pedidoTotales = vistaPedidoTotalesRepository
@@ -176,7 +181,7 @@ public class PedidoServiceImpl implements PedidoService, PedidoAdminService {
                 .orElseThrow(() -> new PedidoNotFoundException("El pedido no existe"));
 
         // Obtenemos al usuario autenticado
-        Usuario usuario = obtenerUsuarioAutenticado();
+        Usuario usuario = serviceUtils.obtenerUsuarioAutenticado();
 
         // Comprobamos que el pedido pertenezca al usuario autenticado
         if (!pedido.getUsuario().getIdUsuario().equals(usuario.getIdUsuario())) {
@@ -473,25 +478,5 @@ public class PedidoServiceImpl implements PedidoService, PedidoAdminService {
         // Sincronizamos y limpiamos para asegurar coherencia al leer desde vistas
         entityManager.flush();
         entityManager.clear();
-    }
-
-    /**
-     * Metodo auxiliar para obtener el usuario autenticado.
-     * @return El usuario autenticado.
-     * @throws NullEmailAutenticationException Si el email obtenido del contexto de seguridad es nulo.
-     * @throws UsuarioNotFoundException Si no se encuentra un usuario con el email obtenido
-     */
-    private Usuario obtenerUsuarioAutenticado(){
-        // Obtenemos el email del usuario autenticado desde el contexto de seguridad de Spring Security
-        final String email = SecurityContextHolder.getContext().getAuthentication().getName();
-
-        // Validamos que el email no sea nulo antes de continuar
-        if (email == null) throw new NullEmailAutenticationException(
-                "El email obtenido es nulo por problemas de autenticación, no se puede obtener las direcciones");
-
-        // Devolvemos al usuario autenticado
-        return usuarioRepository.findUsuarioByEmail(email)
-                .orElseThrow(() -> new UsuarioNotFoundException(
-                        "No se encontró un usuario con el email del usuario autenticado: " + email));
     }
 }

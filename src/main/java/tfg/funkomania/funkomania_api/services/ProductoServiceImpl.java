@@ -16,9 +16,9 @@ import tfg.funkomania.funkomania_api.persistence.entities.Categoria;
 import tfg.funkomania.funkomania_api.persistence.entities.Producto;
 import tfg.funkomania.funkomania_api.persistence.repositories.ICategoriaRepository;
 import tfg.funkomania.funkomania_api.persistence.repositories.IProductoRepository;
-import tfg.funkomania.funkomania_api.persistence.specifications.VistaProductosCatalogoSpecification;
 import tfg.funkomania.funkomania_api.persistence.entities.VistaProductosCatalogo;
 import tfg.funkomania.funkomania_api.persistence.repositories.IVistaProductosCatalogoRepository;
+import tfg.funkomania.funkomania_api.utils.ServiceUtils;
 
 import java.util.List;
 
@@ -28,7 +28,7 @@ import java.util.List;
  * relacionadas con los productos en el catálogo.</p>
  *
  * @author JuanAlbeticoHF
- * @version 1.2.1
+ * @version 1.3.0
  * @since 0.2.0
  */
 @Service
@@ -55,10 +55,10 @@ public class ProductoServiceImpl implements ProductoService {
     public Page<VistaProductosCatalogoDTOId> getAllProductos(
             String search, Long idCategoria, Double precioMin, Double precioMax, Boolean oferta, Pageable pageable) {
         log.info("Obteniendo catálogo de productos paginado.");
-        Specification<VistaProductosCatalogo> spec = getVistaProductosCatalogoSpecifications
+        Specification<VistaProductosCatalogo> spec = ServiceUtils.getVistaProductosCatalogoSpecifications
                 (search, idCategoria, precioMin, precioMax, oferta);
 
-        // Ejecutar la consulta con la especificación y mapear los resultados a DTOs
+        // Ejecutar la consulta con la especificación y mapear los resultados a DTO
         if (spec != null) {
             return vistaProductoRepository.findAll(spec, pageable)
                     .map(VistaProductosCatalogoDTOId::new);
@@ -71,10 +71,10 @@ public class ProductoServiceImpl implements ProductoService {
     @Override
     public List<VistaProductosCatalogoDTOId> getAllProductos(String search) {
         log.info("Obteniendo listado de productos.");
-        Specification<VistaProductosCatalogo> spec = getVistaProductosCatalogoSpecifications
+        Specification<VistaProductosCatalogo> spec = ServiceUtils.getVistaProductosCatalogoSpecifications
                 (search, null, null, null, null);
 
-        // Ejecutar la consulta con la especificación y mapear los resultados a DTOs
+        // Ejecutar la consulta con la especificación y mapear los resultados a DTO
         if (spec != null) {
             return vistaProductoRepository.findAll(spec).stream()
                     .map(VistaProductosCatalogoDTOId::new).toList();
@@ -88,10 +88,10 @@ public class ProductoServiceImpl implements ProductoService {
     public Page<VistaProductosCatalogoDTOId> getAllProductosEnOfertaActivos(
             String search, Long idCategoria, Double precioMin, Double precioMax, Pageable pageable) {
         log.info("Obteniendo catálogo de productos en oferta.");
-        Specification<VistaProductosCatalogo> spec = getVistaProductosCatalogoSpecifications
+        Specification<VistaProductosCatalogo> spec = ServiceUtils.getVistaProductosCatalogoSpecifications
                 (search, idCategoria, precioMin, precioMax, null);
 
-        // Ejecutar la consulta con la especificación y mapear los resultados a DTOs
+        // Ejecutar la consulta con la especificación y mapear los resultados a DTO
         if (spec != null) {
             return vistaProductoRepository.findAllEnOfertaVigenteYActivo(spec, pageable)
                     .map(VistaProductosCatalogoDTOId::new);
@@ -164,49 +164,5 @@ public class ProductoServiceImpl implements ProductoService {
         // Verificar que el producto se ha eliminado correctamente
         if (productoRepository.existsByIdAndActivoTrue(idProducto))
             throw new ProductoNoEliminadoException("El producto con ID " + idProducto + " no pudo ser eliminado.");
-    }
-
-    /**
-     * Construye una especificación combinando los filtros proporcionados para buscar productos en la vista del catálogo.
-     * @param search El término de búsqueda para filtrar los productos por nombre o descripción.
-     * @param idCategoria El ID de la categoría para filtrar los productos por categoría.
-     * @param precioMin El precio mínimo para filtrar los productos por rango de precio.
-     * @param precioMax El precio máximo para filtrar los productos por rango de precio.
-     * @param oferta Un booleano para filtrar los productos que están en oferta.
-     * @return Una especificación que combina los filtros proporcionados para buscar productos en la vista del catálogo.
-     */
-    public static Specification<VistaProductosCatalogo> getVistaProductosCatalogoSpecifications(
-            String search, Long idCategoria, Double precioMin, Double precioMax, Boolean oferta) {
-
-        // Inicializar la especificación como null para construirla dinámicamente
-        Specification<VistaProductosCatalogo> spec = null;
-
-        // Agregar filtros a la especificación según los parámetros de búsqueda
-        // - Si se proporciona un término de búsqueda, filtrar por nombre.
-        if (search != null && !search.isEmpty()) {
-            spec = VistaProductosCatalogoSpecification.busquedaContiene(search);
-        }
-        // - Si se proporciona un ID de categoría, filtrar por categoría.
-        if (idCategoria != null) {
-            spec = (spec == null) ? VistaProductosCatalogoSpecification.idCategoriaIgual(idCategoria)
-                    : spec.and(VistaProductosCatalogoSpecification.idCategoriaIgual(idCategoria));
-        }
-        // - Si se proporciona un precio mínimo, filtrar por productos con precio final con IVA mayor o igual al mínimo.
-        if (precioMin != null) {
-            spec = (spec == null) ? VistaProductosCatalogoSpecification.precioMayorOIgualQue(precioMin)
-                    : spec.and(VistaProductosCatalogoSpecification.precioMayorOIgualQue(precioMin));
-        }
-        // - Si se proporciona un precio máximo, filtrar por productos con precio final con IVA menor o igual al máximo.
-        if (precioMax != null) {
-            spec = (spec == null) ? VistaProductosCatalogoSpecification.precioMenorOIgualQue(precioMax)
-                    : spec.and(VistaProductosCatalogoSpecification.precioMenorOIgualQue(precioMax));
-        }
-        // - Si se proporciona un valor para oferta, filtrar por productos que estén en oferta o no según el valor booleano.
-        if (oferta != null) {
-            spec = (spec == null) ? VistaProductosCatalogoSpecification.estaEnOferta(oferta)
-                    : spec.and(VistaProductosCatalogoSpecification.estaEnOferta(oferta));
-        }
-
-        return spec;
     }
 }
