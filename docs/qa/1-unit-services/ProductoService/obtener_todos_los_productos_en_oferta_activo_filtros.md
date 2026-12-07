@@ -51,8 +51,7 @@ Verificar que al obtener todos los productos en ofertas con o sin filtros, se ob
   - `precioMin` = 10.0
   - `precioMax` = 100.0
   - `pageable` = `PageRequest.of(0, 10)`
-  - `ServiceUtils.getVistaProductosCatalogoSpecifications` returns a non-null `Specification`
-  - `vistaProductoRepository.findAllEnOfertaVigenteYActivo(spec, pageable)` returns a `Page` of products
+  - `vistaProductoRepository.findAllEnOfertaVigenteYActivo(any(Specification.class), pageable)` returns a `Page` of products
 - **WHEN**:
   - `productoService.getAllProductosEnOfertaActivos("nombre", 1L, 10.0, 100.0, pageable)`
 - **THEN**:
@@ -146,8 +145,7 @@ Verificar que al obtener todos los productos en ofertas con o sin filtros, se ob
   - `precioMin` = 10.0
   - `precioMax` = 100.0
   - `pageable` = `PageRequest.of(0, 10)`
-  - `ServiceUtils.getVistaProductosCatalogoSpecifications` returns a non-null `Specification`
-  - `vistaProductoRepository.findAllEnOfertaVigenteYActivo(spec, pageable)` throws `RuntimeException`
+  - `vistaProductoRepository.findAllEnOfertaVigenteYActivo(any(Specification.class), pageable)` throws `RuntimeException`
 - **WHEN**:
   - `productoService.getAllProductosEnOfertaActivos("nombre", 1L, 10.0, 100.0, pageable)`
 - **THEN**:

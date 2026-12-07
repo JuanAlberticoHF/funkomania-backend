@@ -52,8 +52,7 @@ Verificar que al obtener todos los productos con o sin filtros, se obtiene el li
   - `precioMax` = 100.0
   - `oferta` = true
   - `pageable` = `PageRequest.of(0, 10)`
-  - `ServiceUtils.getVistaProductosCatalogoSpecifications` returns a non-null `Specification`
-  - `vistaProductoRepository.findAll(spec, pageable)` returns a `Page` of products
+  - `vistaProductoRepository.findAll(any(Specification.class), pageable)` returns a `Page` of products
 - **WHEN**:
   - `productoService.getAllProductos("nombre", 1L, 10.0, 100.0, true, pageable)`
 - **THEN**:
@@ -168,8 +167,7 @@ Verificar que al obtener todos los productos con o sin filtros, se obtiene el li
   - `precioMax` = 100.0
   - `oferta` = true
   - `pageable` = `PageRequest.of(0, 10)`
-  - `ServiceUtils.getVistaProductosCatalogoSpecifications` returns a non-null `Specification`
-  - `vistaProductoRepository.findAll(spec, pageable)` throws `RuntimeException`
+  - `vistaProductoRepository.findAll(any(Specification.class), pageable)` throws `RuntimeException`
 - **WHEN**:
   - `productoService.getAllProductos("nombre", 1L, 10.0, 100.0, true, pageable)`
 - **THEN**:
