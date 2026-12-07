@@ -27,9 +27,10 @@ Lee @test-generation-skill , @src/main/java/tfg/funkomania/funkomania_api/servic
 
 Implementa SOLO los escenarios dentro de `@Nested class GetAllProductosTests`:
 1. Lee `ServiceUtils.java` en `src/main/java/` para ver la firma exacta de `ServiceUtils.getVistaProductosCatalogoSpecifications(...)` y cómo maneja parámetros `null`.
-2. Como `ServiceUtils.getVistaProductosCatalogoSpecifications` es un método `static`, usa `try (MockedStatic<ServiceUtils> serviceUtilsMock = Mockito.mockStatic(ServiceUtils.class))` en los tests para controlar cuándo devuelve una `Specification` mockeada, cuándo devuelve `null` (Escenario 2) y cuándo lanza `NullPointerException` (Escenario 3).
-3. Si `edit` falla una vez, sobrescribe el fichero completo usando `write`.
-4. Ejecuta `./mvnw test -Dtest=ProductoServiceTest` usando `execute` (`{"command": "./mvnw test -Dtest=ProductoServiceTest"}`) y verifica que todos los tests pasan.
+2. NO intentes mockear el método estático `ServiceUtils.getVistaProductosCatalogoSpecifications`. Deja que se ejecute la lógica real de la utilidad.
+3. Configura los mocks del repositorio para que acepten cualquier especificación utilizando `any(Specification.class)`. Por ejemplo: `when(vistaProductoRepository.findAll(any(Specification.class))).thenReturn(...)`.
+4. Si `edit` falla una vez, sobrescribe el fichero completo usando `write`.
+5. Ejecuta `./mvnw test -Dtest=ProductoServiceTest` usando `execute` (`{"command": "./mvnw test -Dtest=ProductoServiceTest"}`) y verifica que todos los tests pasan.
 ```
 
 ## Paso 3: Método getAllProductos(String, Long, Double, Double, Boolean, Pageable)
@@ -38,14 +39,14 @@ Implementa SOLO los escenarios dentro de `@Nested class GetAllProductosTests`:
 Lee @test-generation-skill , @src/main/java/tfg/funkomania/funkomania_api/services/ProductoServiceImpl.java , @src/test/java/tfg/funkomania/funkomania_api/services/ProductoServiceTest.java y únicamente el documento @docs/qa/1-unit-services/ProductoService/obtener_todos_los_productos_con_filtros.md .
 
 Implementa SOLO los escenarios dentro de `@Nested class GetAllProductosPaginadosTests`:
-1. Usa `try (MockedStatic<ServiceUtils> serviceUtilsMock = Mockito.mockStatic(ServiceUtils.class))` para mockear `ServiceUtils.getVistaProductosCatalogoSpecifications(...)`:
-   - En el Escenario 1 y 9 devuelve un `Specification<VistaProductosCatalogo>` mockeado.
-   - En el Escenario 2 devuelve `null`.
-   - En los Escenarios 3 al 8 (parámetros nulos), configura el stub estático para que lance `NullPointerException` (o verifica el comportamiento real de `ServiceUtils`).
-2. Usa `new PageImpl<>(List.of(vistaProducto))` para mockear el retorno de `vistaProductoRepository.findAll(...)`.
-3. Si `edit` falla una vez, sobrescribe el fichero completo usando `write`.
-4. Ejecuta `./mvnw test -Dtest=ProductoServiceTest` usando `execute` (`{"command": "./mvnw test -Dtest=ProductoServiceTest"}`) y confirma que todos los tests pasan.
+1. NO intentes mockear el método estático `ServiceUtils.getVistaProductosCatalogoSpecifications`. Deja que se ejecute la lógica real de la utilidad.
+2. Configura los mocks del repositorio para que acepten cualquier especificación utilizando `any(Specification.class)`. Por ejemplo: `when(vistaProductoRepository.findAll(any(Specification.class), eq(pageable))).thenReturn(...)`.
+3. Usa `new PageImpl<>(List.of(vistaProducto))` para mockear el retorno de `vistaProductoRepository.findAll(...)`.
+4. Si `edit` falla una vez, sobrescribe el fichero completo usando `write`.
+5. Ejecuta `./mvnw test -Dtest=ProductoServiceTest` usando `execute` (`{"command": "./mvnw test -Dtest=ProductoServiceTest"}`) y confirma que todos los tests pasan.
 ```
+
+- El prompt tiende a hacer que solo se generen primero los escenarios 1 2 y 4. Indique que generara le resto.
 
 ## Paso 4: Método getAllProductosEnOfertaActivos
 
@@ -53,13 +54,11 @@ Implementa SOLO los escenarios dentro de `@Nested class GetAllProductosPaginados
 Lee @test-generation-skill , @src/main/java/tfg/funkomania/funkomania_api/services/ProductoServiceImpl.java , @src/test/java/tfg/funkomania/funkomania_api/services/ProductoServiceTest.java y únicamente el documento @docs/qa/1-unit-services/ProductoService/obtener_todos_los_productos_en_oferta_activo_filtros.md .
 
 Implementa SOLO los escenarios dentro de `@Nested class GetAllProductosEnOfertaActivosTests`:
-1. Usa `try (MockedStatic<ServiceUtils> serviceUtilsMock = Mockito.mockStatic(ServiceUtils.class))` para mockear `ServiceUtils.getVistaProductosCatalogoSpecifications(...)`:
-   - En el Escenario 1 y 8 devuelve un `Specification<VistaProductosCatalogo>` mockeado.
-   - En el Escenario 2 devuelve `null`.
-   - En los Escenarios 3 al 7 (parámetros nulos), configura el stub estático para que lance `NullPointerException` (o verifica el comportamiento real de `ServiceUtils`).
-2. Usa `new PageImpl<>(List.of(vistaProducto))` para mockear el retorno de `vistaProductoRepository.findAllEnOfertaVigenteYActivo(...)`.
-3. Si `edit` falla una vez, sobrescribe el fichero completo usando `write`.
-4. Ejecuta `./mvnw test -Dtest=ProductoServiceTest` usando `execute` (`{"command": "./mvnw test -Dtest=ProductoServiceTest"}`) y confirma que todos los tests pasan.
+1. NO intentes mockear el método estático `ServiceUtils.getVistaProductosCatalogoSpecifications`. Deja que se ejecute la lógica real de la utilidad.
+2. Configura los mocks del repositorio para que acepten cualquier especificación utilizando `any(Specification.class)`. Por ejemplo: `when(vistaProductoRepository.findAllEnOfertaVigenteYActivo(any(Specification.class), eq(pageable))).thenReturn(...)`.
+3. Usa `new PageImpl<>(List.of(vistaProducto))` para mockear el retorno de `vistaProductoRepository.findAllEnOfertaVigenteYActivo(...)`.
+4. Si `edit` falla una vez, sobrescribe el fichero completo usando `write`.
+5. Ejecuta `./mvnw test -Dtest=ProductoServiceTest` usando `execute` (`{"command": "./mvnw test -Dtest=ProductoServiceTest"}`) y confirma que todos los tests pasan.
 ```
 
 ## Paso 5: Método addProducto
