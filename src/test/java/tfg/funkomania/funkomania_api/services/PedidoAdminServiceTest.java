@@ -1478,7 +1478,6 @@ class PedidoAdminServiceTest {
             AdminUpdateProductoPedidoRequestDTO datos = new AdminUpdateProductoPedidoRequestDTO(20, BigDecimal.valueOf(100.00), BigDecimal.valueOf(20.00));
 
             Mockito.when(detallePedidoRepository.findById(any(DetallePedidoId.class))).thenReturn(Optional.of(detalle));
-            Mockito.when(pedidoRepository.findById(idPedido)).thenReturn(Optional.of(pedido));
 
             // When & Then
             InsufficientStockException exception = Assertions.assertThrows(InsufficientStockException.class, () -> {
@@ -1526,7 +1525,6 @@ class PedidoAdminServiceTest {
             AdminUpdateProductoPedidoRequestDTO datos = new AdminUpdateProductoPedidoRequestDTO(5, BigDecimal.valueOf(100.00), BigDecimal.valueOf(20.00));
 
             Mockito.when(detallePedidoRepository.findById(any(DetallePedidoId.class))).thenReturn(Optional.of(detalle));
-            Mockito.when(pedidoRepository.findById(idPedido)).thenReturn(Optional.of(pedido));
             Mockito.when(detallePedidoRepository.save(any(DetallePedido.class))).thenThrow(new RuntimeException("Error de persistencia"));
 
             // When & Then
