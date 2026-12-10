@@ -19,12 +19,22 @@ import lombok.extern.slf4j.Slf4j;
  * utilizando el formato ProblemDetail.</p>
  *
  * @author JuanAlbeticoHF
- * @version 1.2.0
+ * @version 1.2.1
  * @since 0.1.0
  */
 @RestControllerAdvice
 @Slf4j
 public class CommonExceptionHandler {
+
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ProblemDetail handleGenericException(Exception ex){
+        log.error("Excepción capturada: Exception - {}", ex.getMessage());
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage());
+        problemDetail.setTitle("Error interno del servidor");
+        return problemDetail;
+    }
+
     /**
      * Maneja la excepción {@code MethodArgumentNotValidException} cuando el argumento o parametro no es valido (capa web).
      * @param ex Excepción de tipo {@code MethodArgumentNotValidException}.
