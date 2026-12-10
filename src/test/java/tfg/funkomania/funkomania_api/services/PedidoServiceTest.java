@@ -1,5 +1,6 @@
 package tfg.funkomania.funkomania_api.services;
 
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.*;
@@ -62,6 +63,9 @@ class PedidoServiceTest {
 
     @Mock
     private ServiceUtils serviceUtils;
+
+    @Mock
+    private EntityManager entityManager;
 
     @BeforeEach
     void setUp() {
