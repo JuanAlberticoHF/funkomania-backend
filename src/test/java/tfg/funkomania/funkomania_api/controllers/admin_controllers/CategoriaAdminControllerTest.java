@@ -3,23 +3,18 @@ package tfg.funkomania.funkomania_api.controllers.admin_controllers;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tfg.funkomania.funkomania_api.AbstractFunkomaniaControllerTest;
-import tfg.funkomania.funkomania_api.controllers.NotificacionController;
-import tfg.funkomania.funkomania_api.dtos.categoria_dtos.CategoriaDTOId;
 import tfg.funkomania.funkomania_api.dtos.categoria_dtos.CategoriaDTOIdProductosAsociados;
 import tfg.funkomania.funkomania_api.dtos.categoria_dtos.CategoriaDTORequest;
 import tfg.funkomania.funkomania_api.dtos.producto_dtos.VistaProductosCatalogoDTOId;
 import tfg.funkomania.funkomania_api.exceptions.custom_exceptions.CategoriaConProductosException;
 import tfg.funkomania.funkomania_api.exceptions.custom_exceptions.CategoriaNotFoundException;
-import tfg.funkomania.funkomania_api.persistence.entities.Categoria;
 import tfg.funkomania.funkomania_api.services.CategoriaServiceImpl;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 

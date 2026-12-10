@@ -3,7 +3,6 @@ package tfg.funkomania.funkomania_api.controllers;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -54,7 +53,7 @@ class PedidoControllerTest extends AbstractFunkomaniaControllerTest {
             // When & Then
             mockMvc.perform(post("/pedidos/crear-desde-pedido")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"idDireccion\": 2, \"idMetodoPago\": 1, \"comentarios\": \"Mi primer pedido\"}"))
+                            .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isCreated())
                     .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                     .andExpect(jsonPath("$.idPedido").value(100))

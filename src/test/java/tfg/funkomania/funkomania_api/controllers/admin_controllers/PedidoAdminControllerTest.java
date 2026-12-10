@@ -8,7 +8,6 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tfg.funkomania.funkomania_api.AbstractFunkomaniaControllerTest;
-import tfg.funkomania.funkomania_api.controllers.NotificacionController;
 import tfg.funkomania.funkomania_api.dtos.pedido_dtos.*;
 import tfg.funkomania.funkomania_api.exceptions.custom_exceptions.*;
 import tfg.funkomania.funkomania_api.exceptions.custom_exceptions.InsufficientStockException;

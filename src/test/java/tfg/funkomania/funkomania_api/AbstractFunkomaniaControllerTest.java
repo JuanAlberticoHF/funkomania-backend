@@ -13,6 +13,7 @@ import tfg.funkomania.funkomania_api.exceptions.security.CustomAuthenticationEnt
 import tfg.funkomania.funkomania_api.services.InMemoryTokenBlackListService;
 import tfg.funkomania.funkomania_api.services.UserDetailServiceImpl;
 import tfg.funkomania.funkomania_api.utils.JwtUtils;
+import tools.jackson.databind.ObjectMapper;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
@@ -30,6 +31,9 @@ public abstract class AbstractFunkomaniaControllerTest {
 
     @Autowired
     protected MockMvc mockMvc;
+
+    @Autowired
+    protected ObjectMapper objectMapper;
 
     // 1. Exigidos por SecurityConfig y JwtAuthorizationFilter
     @MockitoBean

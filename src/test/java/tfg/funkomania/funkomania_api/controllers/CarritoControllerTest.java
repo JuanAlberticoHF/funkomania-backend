@@ -403,23 +403,6 @@ class CarritoControllerTest extends AbstractFunkomaniaControllerTest {
         @DisplayName("DELETE /carrito/{idProducto} - Autenticado: Debería retornar 200 OK cuando el producto se elimina correctamente")
         void eliminarProductoDelCarrito_Success() throws Exception {
             // Given
-            VistaCarritoContenidoDTOId item = VistaCarritoContenidoDTOId.builder()
-                    .idUsuario(1L)
-                    .idCarrito(2L)
-                    .idProducto(1L)
-                    .producto("Funko Pop Funkomania")
-                    .image("image_url.png")
-                    .cantidad(1)
-                    .precioOriginalSinIVA(java.math.BigDecimal.valueOf(16.99))
-                    .enOferta(false)
-                    .fechaFinOferta(null)
-                    .descuento(java.math.BigDecimal.ZERO)
-                    .precioUnitarioSinIVA(java.math.BigDecimal.valueOf(16.99))
-                    .ivaPorcentaje(java.math.BigDecimal.valueOf(21))
-                    .precioUnitarioConIVA(java.math.BigDecimal.valueOf(20.56))
-                    .subtotalPosicion(java.math.BigDecimal.valueOf(20.56))
-                    .build();
-
             VistaCarritoTotalesContenidoDTOId response = VistaCarritoTotalesContenidoDTOId.builder()
                     .idCarrito(2L)
                     .idUsuario(1L)

@@ -5,20 +5,15 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
-import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tfg.funkomania.funkomania_api.AbstractFunkomaniaControllerTest;
-import tfg.funkomania.funkomania_api.controllers.NotificacionController;
 import tfg.funkomania.funkomania_api.services.AlertasStockServiceImpl;
 import org.springframework.security.test.context.support.WithMockUser;
 import tfg.funkomania.funkomania_api.persistence.entities.VistaAdminAlertasStockDTOId;
 
 import java.util.List;
 
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;

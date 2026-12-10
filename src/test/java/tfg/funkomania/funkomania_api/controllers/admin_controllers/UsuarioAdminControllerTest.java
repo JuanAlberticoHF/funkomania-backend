@@ -8,7 +8,6 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tfg.funkomania.funkomania_api.AbstractFunkomaniaControllerTest;
-import tfg.funkomania.funkomania_api.controllers.NotificacionController;
 import tfg.funkomania.funkomania_api.dtos.direccion_dtos.DireccionDTOId;
 import tfg.funkomania.funkomania_api.dtos.usuario_dtos.UsuarioDTOId;
 import tfg.funkomania.funkomania_api.persistence.entities.Usuario;
@@ -20,7 +19,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;

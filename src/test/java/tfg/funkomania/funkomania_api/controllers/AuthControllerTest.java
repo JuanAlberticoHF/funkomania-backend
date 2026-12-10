@@ -3,9 +3,9 @@ package tfg.funkomania.funkomania_api.controllers;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
-import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tfg.funkomania.funkomania_api.AbstractFunkomaniaControllerTest;
 import tfg.funkomania.funkomania_api.dtos.security_dtos.LoginRequest;
@@ -18,8 +18,7 @@ import tfg.funkomania.funkomania_api.persistence.entities.Usuario;
 import tfg.funkomania.funkomania_api.persistence.enums.RoleEnum;
 import tfg.funkomania.funkomania_api.services.AuthServiceImpl;
 import tfg.funkomania.funkomania_api.services.NotificacionServiceImpl;
-
-import java.util.List;
+import tools.jackson.databind.ObjectMapper;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -102,7 +101,7 @@ class AuthControllerTest extends AbstractFunkomaniaControllerTest {
             // When & Then
             mockMvc.perform(post("/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"nombre\": \"ExistsUser\", \"email\": \"exists@gmail.com\", \"password\": \"Pass123!\"}"))
+                            .content(objectMapper.writeValueAsString(registroDTO)))
                     .andExpect(status().isConflict())
                     .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                     .andExpect(jsonPath("$.status").value(409))
@@ -122,7 +121,7 @@ class AuthControllerTest extends AbstractFunkomaniaControllerTest {
             // When & Then
             mockMvc.perform(post("/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"nombre\": \"NotFoundUser\", \"email\": \"notfound@gmail.com\", \"password\": \"Pass123!\"}"))
+                            .content(objectMapper.writeValueAsString(registroDTO)))
                     .andExpect(status().isNotFound())
                     .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                     .andExpect(jsonPath("$.status").value(404))
@@ -142,7 +141,7 @@ class AuthControllerTest extends AbstractFunkomaniaControllerTest {
             // When & Then
             mockMvc.perform(post("/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"nombre\": \"ErrorUser\", \"email\": \"error@gmail.com\", \"password\": \"Pass123!\"}"))
+                            .content(objectMapper.writeValueAsString(registroDTO)))
                     .andExpect(status().isInternalServerError())
                     .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                     .andExpect(jsonPath("$.status").value(500))
@@ -169,7 +168,7 @@ class AuthControllerTest extends AbstractFunkomaniaControllerTest {
             // When & Then
             mockMvc.perform(post("/auth/login")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"username\": \"user@gmail.com\", \"password\": \"Pass123!\"}"))
+                            .content(objectMapper.writeValueAsString(loginRequest)))
                     .andExpect(status().isOk())
                     .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                     .andExpect(jsonPath("$.token").value("jwt-token"))
@@ -209,7 +208,7 @@ class AuthControllerTest extends AbstractFunkomaniaControllerTest {
             // When & Then
             mockMvc.perform(post("/auth/login")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"username\": \"wrong@gmail.com\", \"password\": \"WrongPass\"}"))
+                            .content(objectMapper.writeValueAsString(loginRequest)))
                     .andExpect(status().isForbidden())
                     .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                     .andExpect(jsonPath("$.status").value(403))
@@ -229,7 +228,7 @@ class AuthControllerTest extends AbstractFunkomaniaControllerTest {
             // When & Then
             mockMvc.perform(post("/auth/login")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"username\": \"nonexistent@gmail.com\", \"password\": \"Pass123!\"}"))
+                            .content(objectMapper.writeValueAsString(loginRequest)))
                     .andExpect(status().isNotFound())
                     .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                     .andExpect(jsonPath("$.status").value(404))
@@ -249,7 +248,7 @@ class AuthControllerTest extends AbstractFunkomaniaControllerTest {
             // When & Then
             mockMvc.perform(post("/auth/login")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"username\": \"error@gmail.com\", \"password\": \"Pass123!\"}"))
+                            .content(objectMapper.writeValueAsString(loginRequest)))
                     .andExpect(status().isInternalServerError())
                     .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                     .andExpect(jsonPath("$.status").value(500))

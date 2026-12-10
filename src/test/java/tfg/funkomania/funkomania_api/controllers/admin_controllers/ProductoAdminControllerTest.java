@@ -8,7 +8,6 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tfg.funkomania.funkomania_api.AbstractFunkomaniaControllerTest;
-import tfg.funkomania.funkomania_api.controllers.NotificacionController;
 import tfg.funkomania.funkomania_api.dtos.producto_dtos.ProductoDTOIdCategoria;
 import tfg.funkomania.funkomania_api.dtos.producto_dtos.VistaProductosCatalogoDTOId;
 import tfg.funkomania.funkomania_api.services.ProductoServiceImpl;
